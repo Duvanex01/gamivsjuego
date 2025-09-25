@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gamificación vs Juego: Explorando la innovación educativa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        @keyframes cascade {
+            0% { 
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% { 
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.5); }
+            50% { box-shadow: 0 0 30px rgba(59, 130, 246, 0.8); }
+        }
+        
+        .cascade-animation { 
+            animation: cascade 8s linear infinite;
+            position: absolute;
+        }
+        .pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+        
+        .section-card {
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #1e3a8a 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.6s ease;
+            position: relative;
+            z-index: 10;
+            border: 2px solid rgba(255,255,255,0.1);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .section-card.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .gradient-text .emoji {
+            -webkit-text-fill-color: initial;
+            background: none;
+            -webkit-background-clip: initial;
+            background-clip: initial;
+        }
+        
+        .interactive-button {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            transition: all 0.3s ease;
+            transform: scale(1);
+        }
+        
+        .interactive-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 min-h-screen text-white font-sans">
+    
+    <!-- Fondo blackout global -->
+    <div class="fixed inset-0 bg-black/60 z-0"></div>
+    
+    <!-- Portada -->
+    <section id="portada" class="min-h-screen flex items-center justify-center relative overflow-hidden border-b-4 border-purple-500/50">
+        <!-- Fondo con mejor contraste -->
+        <div class="absolute inset-0 bg-gradient-to-br from-indigo-900 via-purple-800 to-blue-900"></div>
+        <div class="absolute inset-0 bg-black/60"></div>
+        
+        <div class="text-center z-20 px-6 max-w-6xl relative">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 gradient-text">
+                Gamificación vs Juego
+            </h1>
+            <p class="text-xl md:text-2xl mb-12 text-blue-100 font-medium">
+                Explorando la innovación educativa en el siglo XXI
+            </p>
+            
+            <!-- Iconos principales con mejor diseño -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12 max-w-4xl mx-auto">
+                <div class="bg-white/10 backdrop-blur-sm p-6 rounded-2xl border border-white/20 hover:bg-white/20 transition-all duration-300">
+                    <div class="text-6xl mb-3">🎮</div>
+                    <p class="text-white font-semibold text-lg">Juegos</p>
+                    <p class="text-blue-200 text-sm">Diversión y aprendizaje</p>
+                </div>
+                
+                <div class="bg-white/10 backdrop-blur-sm p-6 rounded-2xl border border-white/20 hover:bg-white/20 transition-all duration-300">
+                    <div class="text-6xl mb-3">🏆</div>
+                    <p class="text-white font-semibold text-lg">Gamificación</p>
+                    <p class="text-blue-200 text-sm">Motivación y logros</p>
+                </div>
+                
+                <div class="bg-white/10 backdrop-blur-sm p-6 rounded-2xl border border-white/20 hover:bg-white/20 transition-all duration-300">
+                    <div class="text-6xl mb-3">📚</div>
+                    <p class="text-white font-semibold text-lg">Educación</p>
+                    <p class="text-blue-200 text-sm">Innovación didáctica</p>
+                </div>
+                
+                <div class="bg-white/10 backdrop-blur-sm p-6 rounded-2xl border border-white/20 hover:bg-white/20 transition-all duration-300">
+                    <div class="text-6xl mb-3">🚀</div>
+                    <p class="text-white font-semibold text-lg">Futuro</p>
+                    <p class="text-blue-200 text-sm">Siglo XXI</p>
+                </div>
+            </div>
+            
+
+            
+            <button onclick="explorar()" class="interactive-button text-white px-12 py-4 rounded-full text-xl font-bold pulse-glow shadow-2xl">
+                🚀 Comenzar Exploración
+            </button>
+            
+            <p class="text-blue-300 text-sm mt-6 opacity-75">
+                Una experiencia interactiva sobre gamificación educativa
+            </p>
+        </div>
+    </section>
+
+    <!-- Separador de sección -->
+    <div class="h-20 bg-gradient-to-r from-purple-600 to-blue-600 relative z-10 flex items-center justify-center">
+        <div class="text-white font-bold text-lg">📖 CONTENIDO EDUCATIVO</div>
+    </div>
+    
+    <!-- Sección A: Diferencias -->
+    <section id="seccionA" class="section-card hidden">
+        <div class="max-w-6xl mx-auto px-6">
+        <h2 class="text-4xl font-bold mb-8 text-center gradient-text">
+            <span class="emoji">🎯</span> ¿En qué se diferencia la gamificación del juego?
+        </h2>
+        
+        <div class="grid md:grid-cols-2 gap-8 mb-8">
+            <div class="bg-white/10 backdrop-blur-sm p-6 rounded-2xl border border-white/20 hover:bg-white/20 transition-all duration-300">
+                <h3 class="text-2xl font-bold mb-4 text-green-300">🎮 Juego</h3>
+                <p class="text-lg leading-relaxed">
+                    Una actividad esencial para el aprendizaje, el desarrollo de habilidades y la socialización, que puede ser disfrutada a través de actividades como el fútbol, los videojuegos o los juegos de mesa.
+                </p>
+            </div>
+            
+            <div class="bg-white/10 backdrop-blur-sm p-6 rounded-2xl border border-white/20 hover:bg-white/20 transition-all duration-300">
+                <h3 class="text-2xl font-bold mb-4 text-yellow-300">🏆 Gamificación</h3>
+                <p class="text-lg leading-relaxed">
+                    Es tomar pedacitos de los juegos (puntos, retos, premios, niveles) y usarlos en cosas 
+                    que normalmente no son juegos, como en el trabajo o en el estudio.
+                </p>
+            </div>
+        </div>
+        
+        <div class="bg-gradient-to-r from-orange-500/20 to-pink-500/20 p-6 rounded-xl mb-8">
+            <h3 class="text-2xl font-bold mb-4 text-center">👉 En pocas palabras</h3>
+            <p class="text-xl text-center">
+                El juego es una actividad intrínseca para el <span class="text-green-300 font-bold">desarrollo y el aprendizaje</span>, no solo el entretenimiento. Por su parte, la gamificación aplica la mecánica de los juegos a actividades que no son lúdicas para <span class="text-yellow-300 font-bold">motivar, enseñar o resolver problemas</span>.
+            </p>
+        </div>
+        
+        <!-- Tabla comparativa -->
+        <div class="grid grid-cols-3 gap-4 text-center">
+            <div class="bg-white/10 backdrop-blur-sm p-6 rounded-2xl border border-white/20 hover:bg-white/20 transition-all duration-300">
+                <div class="text-4xl mb-2">🏅</div>
+                <p class="font-bold">Medallas</p>
+            </div>
+            <div class="bg-white/10 backdrop-blur-sm p-6 rounded-2xl border border-white/20 hover:bg-white/20 transition-all duration-300">
+                <div class="text-4xl mb-2">🎯</div>
+                <p class="font-bold">Retos</p>
+            </div>
+            <div class="bg-white/10 backdrop-blur-sm p-6 rounded-2xl border border-white/20 hover:bg-white/20 transition-all duration-300">
+                <div class="text-4xl mb-2">🕹️</div>
+                <p class="font-bold">Diversión</p>
+            </div>
+        </div>
+        
+        <div class="text-center mt-8">
+            <button onclick="siguienteSeccion('seccionB')" class="interactive-button text-white px-8 py-3 rounded-full font-bold">
+                Continuar →
+            </button>
+        </div>
+        </div>
+    </section>
+
+    <!-- Sección B: Relación ABJ -->
+    <section id="seccionB" class="section-card hidden">
+        <div class="max-w-6xl mx-auto px-6">
+        <h2 class="text-4xl font-bold mb-8 text-center gradient-text">
+            <span class="emoji">🔗</span> Relación entre Gamificación y Aprendizaje Basado en Juegos
+        </h2>
+        
+        <div class="grid md:grid-cols-2 gap-8 mb-8">
+            <div class="space-y-6">
+                <div class="bg-white/10 p-6 rounded-xl">
+                    <h3 class="text-xl font-bold mb-3 text-blue-300">🎲 Aprendizaje Basado en Juegos (ABJ)</h3>
+                    <p>Uno aprende jugando directamente</p>
+                    <p class="text-sm text-gray-300 mt-2">Ejemplo: un videojuego para aprender inglés</p>
+                </div>
+                
+                <div class="bg-white/10 p-6 rounded-xl">
+                    <h3 class="text-xl font-bold mb-3 text-purple-300">⚡ Gamificación</h3>
+                    <p>No hay un juego como tal, sino que se meten "trucos de juego" en algo que no lo es</p>
+                    <p class="text-sm text-gray-300 mt-2">Ejemplo: ganar puntos por entregar tareas a tiempo</p>
+                </div>
+            </div>
+            
+            <!-- Diagrama de Venn -->
+            <div class="flex justify-center items-center">
+                <svg width="250" height="200" viewBox="0 0 250 200">
+                    <!-- Círculo Motivación -->
+                    <circle cx="80" cy="80" r="50" fill="rgba(255, 107, 107, 0.6)" stroke="#ff6b6b" stroke-width="2"/>
+                    <text x="50" y="60" fill="white" font-size="12" font-weight="bold">Motivación</text>
+                    
+                    <!-- Círculo Aprendizaje -->
+                    <circle cx="170" cy="80" r="50" fill="rgba(78, 205, 196, 0.6)" stroke="#4ecdc4" stroke-width="2"/>
+                    <text x="180" y="60" fill="white" font-size="12" font-weight="bold">Aprendizaje</text>
+                    
+                    <!-- Círculo Diversión -->
+                    <circle cx="125" cy="130" r="50" fill="rgba(150, 206, 180, 0.6)" stroke="#96ceb4" stroke-width="2"/>
+                    <text x="110" y="160" fill="white" font-size="12" font-weight="bold">Diversión</text>
+                    
+                    <!-- Intersección central -->
+                    <text x="115" y="95" fill="white" font-size="10" font-weight="bold">Zona</text>
+                    <text x="110" y="105" fill="white" font-size="10" font-weight="bold">Óptima</text>
+                </svg>
+            </div>
+        </div>
+        
+        <div class="bg-white/10 p-6 rounded-xl mb-6">
+            <p class="text-lg mb-4">Los dos usan la diversión y las dinámicas de los juegos.</p>
+        </div>
+        
+        <div class="bg-gradient-to-r from-green-500/20 to-blue-500/20 p-6 rounded-xl text-center">
+            <h3 class="text-2xl font-bold mb-4">👉 Son primos</h3>
+            <p class="text-xl">Los dos hacen que aprender sea divertido, pero de formas distintas</p>
+        </div>
+        
+        <div class="text-center mt-8">
+            <button onclick="siguienteSeccion('seccionC')" class="interactive-button text-white px-8 py-3 rounded-full font-bold">
+                Continuar →
+            </button>
+        </div>
+        </div>
+    </section>
+
+    <!-- Sección C: Piano Stairs -->
+    <section id="seccionC" class="section-card hidden">
+        <div class="max-w-6xl mx-auto px-6">
+        <h2 class="text-4xl font-bold mb-8 text-center gradient-text">
+            <span class="emoji">🎹</span> Análisis: Piano Stairs – The Fun Theory
+        </h2>
+        
+        <div class="bg-white/10 p-6 rounded-xl mb-8 text-center">
+            <h3 class="text-2xl font-bold mb-4">❓ Pregunta</h3>
+            <p class="text-xl">¿La experiencia corresponde a gamificación o a un juego?</p>
+        </div>
+        
+        <!-- Video embebido de Piano Stairs -->
+        <div class="bg-black/50 rounded-xl p-4 mb-8 text-center">
+            <div class="relative w-full" style="padding-bottom: 56.25%; height: 0;">
+                <iframe 
+                    class="absolute top-0 left-0 w-full h-full rounded-lg"
+                    src="https://www.youtube.com/embed/2lXh2n0aPyw?si=RW9HHmq4vvpk7HUq" 
+                    title="Piano Stairs - The Fun Theory" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                    referrerpolicy="strict-origin-when-cross-origin" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+            <p class="text-lg mt-4">Piano Stairs - The Fun Theory</p>
+            <p class="text-sm text-gray-300">Un experimento real de gamificación</p>
+        </div>
+        
+        <div class="bg-gradient-to-r from-yellow-500/20 to-orange-500/20 p-6 rounded-xl">
+            <h3 class="text-2xl font-bold mb-4 text-center">✅ Es gamificación</h3>
+            <div class="space-y-4">
+                <div>
+                    <p class="text-lg font-bold text-yellow-300 mb-2">¿Por qué?</p>
+                    <p class="text-lg leading-relaxed">
+                        Originalmente subir las escaleras es una acción común y rutinaria, sin ningún elemento lúdico ni motivador. No se trata de un juego, ya que no existen reglas claras.
+                    </p>
+                </div>
+                
+                <p class="text-lg leading-relaxed">
+                    Sin embargo, al incorporar sonidos de piano en cada escalón, se transformó una actividad aburrida en una experiencia divertida y atractiva. La gente, al subir, sentía que estaba "tocando música" con sus pasos, lo que despertaba curiosidad, emoción y ganas de participar.
+                </p>
+                
+                <p class="text-lg leading-relaxed">
+                    El objetivo aquí no era entretener por sí mismo, sino <span class="text-green-300 font-bold">modificar un comportamiento</span>: motivar a más personas a elegir la escalera tradicional en lugar de la eléctrica, fomentando así el ejercicio y la salud.
+                </p>
+            </div>
+        </div>
+        
+        <div class="bg-blue-500/20 p-4 rounded-xl mt-6 text-center">
+            <p class="text-lg font-bold">🌟 Un ejemplo real de gamificación en la vida diaria</p>
+        </div>
+        
+        <div class="text-center mt-8">
+            <button onclick="siguienteSeccion('seccionD')" class="interactive-button text-white px-8 py-3 rounded-full font-bold">
+                Continuar →
+            </button>
+        </div>
+        </div>
+    </section>
+
+    <!-- Sección D: Aportes -->
+    <section id="seccionD" class="section-card hidden">
+        <div class="max-w-6xl mx-auto px-6">
+        <h2 class="text-4xl font-bold mb-8 text-center gradient-text">
+            <span class="emoji">🚀</span> Aportes de la gamificación a la didáctica educativa
+        </h2>
+        
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white/10 p-6 rounded-xl text-center hover:bg-white/20 transition-colors">
+                <div class="text-5xl mb-4">😴➡️😍</div>
+                <h3 class="text-lg font-bold mb-2">Menos Aburrido</h3>
+                <p class="text-sm">Hace que aprender sea menos aburrido y más motivante</p>
+            </div>
+            
+            <div class="bg-white/10 p-6 rounded-xl text-center hover:bg-white/20 transition-colors">
+                <div class="text-5xl mb-4">🙋‍♀️</div>
+                <h3 class="text-lg font-bold mb-2">Más Participación</h3>
+                <p class="text-sm">Invita a participar más (porque todos quieren ganar puntos o retos)</p>
+            </div>
+            
+            <div class="bg-white/10 p-6 rounded-xl text-center hover:bg-white/20 transition-colors">
+                <div class="text-5xl mb-4">🤝💡</div>
+                <h3 class="text-lg font-bold mb-2">Trabajo en Equipo</h3>
+                <p class="text-sm">Ayuda a trabajar en equipo y a ser más creativos</p>
+            </div>
+            
+            <div class="bg-white/10 p-6 rounded-xl text-center hover:bg-white/20 transition-colors">
+                <div class="text-5xl mb-4">📱💻</div>
+                <h3 class="text-lg font-bold mb-2">Conexión Digital</h3>
+                <p class="text-sm">Se conecta con estudiantes acostumbrados a lo digital e interactivo</p>
+            </div>
+        </div>
+        
+        <div class="bg-gradient-to-r from-purple-500/20 to-pink-500/20 p-6 rounded-xl text-center">
+            <h3 class="text-2xl font-bold mb-4">👉 En pocas palabras</h3>
+            <p class="text-lg">
+                Convierte la clase en una experiencia más divertida y significativa
+            </p>
+        </div>
+        
+        <div class="text-center mt-8">
+            <button onclick="siguienteSeccion('seccionE')" class="interactive-button text-white px-8 py-3 rounded-full font-bold">
+                Continuar →
+            </button>
+        </div>
+        </div>
+    </section>
+
+    <!-- Sección E: Proyecto -->
+    <section id="seccionE" class="section-card hidden">
+        <div class="max-w-6xl mx-auto px-6">
+        <h2 class="text-4xl font-bold mb-8 text-center gradient-text">
+            <span class="emoji">🎯</span> Proyecto: Actividad Gamificada en el Trabajo
+        </h2>
+        
+        <div class="bg-gradient-to-r from-green-500/20 to-blue-500/20 p-6 rounded-xl mb-8">
+            <h3 class="text-3xl font-bold mb-4 text-center">⏰ "La Misión del Reloj Puntual"</h3>
+            
+            <div class="bg-white/10 p-4 rounded-xl mb-6">
+                <h4 class="text-xl font-bold mb-3 text-yellow-300">👉 Objetivo</h4>
+                <p class="text-lg">Fomentar la puntualidad en la llegada a clase y en la entrega de tareas.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-6 mb-6">
+                <div>
+                    <h4 class="text-xl font-bold mb-3 text-blue-300">🌟 Cómo funciona</h4>
+                    <ul class="space-y-3">
+                        <li>• Cada día puntual = una estrella en el tablero del aula</li>
+                        <li>• Si la fila logra 80% puntualidad semanal = recompensa grupal</li>
+                        <li>• Más estrellas al mes = reconocimiento especial</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-3 text-purple-300">🎮 Elementos de juego</h4>
+                    <ul class="space-y-3">
+                        <li>• <span class="text-yellow-300">Puntos:</span> estrellas</li>
+                        <li>• <span class="text-blue-300">Niveles:</span> semanas</li>
+                        <li>• <span class="text-green-300">Recompensas:</span> grupales</li>
+                        <li>• <span class="text-pink-300">Ranking:</span> visible</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tablero de ranking -->
+        <div class="bg-black/30 p-6 rounded-xl mb-8">
+            <h4 class="text-2xl font-bold mb-4 text-center">⭐ Tablero de Estrellas del Aula</h4>
+            
+            <div class="space-y-4">
+                <div class="flex items-center justify-between bg-yellow-500/20 p-4 rounded-lg">
+                    <div class="flex items-center space-x-4">
+                        <div class="text-2xl">🏆</div>
+                        <div>
+                            <p class="font-bold">Fila 1</p>
+                            <p class="text-sm text-gray-300">Semana perfecta de puntualidad</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-2xl font-bold text-yellow-300">28 ⭐</p>
+                        <div class="flex space-x-1">
+                            <span class="text-lg">🎵</span>
+                            <span class="text-lg">🎯</span>
+                            <span class="text-lg">👑</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex items-center justify-between bg-gray-500/20 p-4 rounded-lg">
+                    <div class="flex items-center space-x-4">
+                        <div class="text-2xl">🥈</div>
+                        <div>
+                            <p class="font-bold">Fila 3</p>
+                            <p class="text-sm text-gray-300">85% de puntualidad esta semana</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-2xl font-bold text-gray-300">22 ⭐</p>
+                        <div class="flex space-x-1">
+                            <span class="text-lg">🎵</span>
+                            <span class="text-lg">🎯</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex items-center justify-between bg-orange-500/20 p-4 rounded-lg">
+                    <div class="flex items-center space-x-4">
+                        <div class="text-2xl">🥉</div>
+                        <div>
+                            <p class="font-bold">Fila 2</p>
+                            <p class="text-sm text-gray-300">Mejorando cada día</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-2xl font-bold text-orange-300">18 ⭐</p>
+                        <div class="flex space-x-1">
+                            <span class="text-lg">🎯</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="grid md:grid-cols-2 gap-6">
+            <div class="bg-purple-500/20 p-6 rounded-xl">
+                <h4 class="text-xl font-bold mb-3 text-center">🏅 Recompensas Grupales</h4>
+                <ul class="space-y-2">
+                    <li>• Escoger una canción para la clase</li>
+                    <li>• Mini-reto divertido</li>
+                    <li>• 5 minutos extra de recreo</li>
+                </ul>
+            </div>
+            
+            <div class="bg-green-500/20 p-6 rounded-xl">
+                <h4 class="text-xl font-bold mb-3 text-center">👑 Insignia Especial</h4>
+                <p class="text-center text-lg">"Guardianes del Tiempo"</p>
+                <p class="text-center text-sm text-gray-300 mt-2">Para los más puntuales del mes</p>
+            </div>
+        </div>
+        
+        <div class="bg-blue-500/20 p-6 rounded-xl text-center mt-6">
+            <h4 class="text-xl font-bold mb-3">✨ Beneficio</h4>
+            <p class="text-lg">
+                Motiva la puntualidad y la responsabilidad con un sistema visible y divertido
+            </p>
+        </div>
+        
+        <div class="text-center mt-8">
+            <button onclick="siguienteSeccion('conclusion')" class="interactive-button text-white px-8 py-3 rounded-full font-bold">
+                Finalizar →
+            </button>
+        </div>
+        </div>
+    </section>
+
+    <!-- Conclusión -->
+    <section id="conclusion" class="section-card hidden">
+        <div class="max-w-6xl mx-auto px-6">
+        <div class="text-center">
+            <h2 class="text-4xl font-bold mb-8 gradient-text">
+                <span class="emoji">🎯</span> Conclusión
+            </h2>
+            
+            <div class="bg-gradient-to-r from-purple-500/30 to-blue-500/30 p-8 rounded-xl mb-8">
+                <p class="text-2xl font-bold leading-relaxed">
+                    "La gamificación no es un juego, pero convierte el aprendizaje y el trabajo 
+                    en experiencias más significativas y motivadoras."
+                </p>
+            </div>
+            
+            <div class="space-y-4 mb-8">
+                <button onclick="volverPortada()" class="interactive-button text-white px-8 py-3 rounded-full font-bold mr-4">
+                    🏠 Volver a la portada
+                </button>
+                <button onclick="reiniciarExperiencia()" class="bg-green-500 hover:bg-green-600 text-white px-8 py-3 rounded-full font-bold transition-colors">
+                    🔄 Reiniciar experiencia
+                </button>
+            </div>
+            
+            <div class="text-center text-gray-300 space-y-4">
+                <p>✨ Gracias por explorar la innovación educativa del siglo XXI ✨</p>
+                
+                <div class="bg-white/10 p-6 rounded-xl mt-8">
+                    <h3 class="text-xl font-bold text-white mb-4">🎓 Universidad de Cartagena</h3>
+                    <p class="text-lg text-blue-200 mb-4">Especialización en didáctica y TIC</p>
+                    
+                    <div class="grid md:grid-cols-2 gap-4 text-sm">
+                        <div class="space-y-2">
+                            <p class="font-semibold">Duvan Esteban Benavides Perdomo</p>
+                            <p class="font-semibold">Gustavo Adolfo Ospina Grajales</p>
+                        </div>
+                        <div class="space-y-2">
+                            <p class="font-semibold">Katherine Ríos Posso</p>
+                            <p class="font-semibold">Felipe Bañol Escobar</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <script>
+        let seccionActual = 'portada';
+        
+        function explorar() {
+            document.getElementById('portada').classList.add('hidden');
+            mostrarSeccion('seccionA');
+        }
+        
+        function siguienteSeccion(seccion) {
+            document.getElementById(seccionActual).classList.add('hidden');
+            mostrarSeccion(seccion);
+        }
+        
+        function mostrarSeccion(seccion) {
+            seccionActual = seccion;
+            const elemento = document.getElementById(seccion);
+            elemento.classList.remove('hidden');
+            
+            // Animación de entrada
+            setTimeout(() => {
+                elemento.classList.add('visible');
+            }, 100);
+            
+            // Scroll suave al inicio de la sección
+            elemento.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function volverPortada() {
+            document.getElementById(seccionActual).classList.add('hidden');
+            document.getElementById('portada').classList.remove('hidden');
+            seccionActual = 'portada';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        function reiniciarExperiencia() {
+            // Ocultar todas las secciones
+            const secciones = ['seccionA', 'seccionB', 'seccionC', 'seccionD', 'seccionE', 'conclusion'];
+            secciones.forEach(seccion => {
+                const elemento = document.getElementById(seccion);
+                elemento.classList.add('hidden');
+                elemento.classList.remove('visible');
+            });
+            
+            // Mostrar portada
+            document.getElementById('portada').classList.remove('hidden');
+            seccionActual = 'portada';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+
+        
+        // Efectos de scroll para animaciones
+        window.addEventListener('scroll', () => {
+            const elementos = document.querySelectorAll('.section-card');
+            elementos.forEach(elemento => {
+                const rect = elemento.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    elemento.classList.add('visible');
+                }
+            });
+        });
+        
+        // Inicializar animaciones
+        document.addEventListener('DOMContentLoaded', () => {
+            // Agregar efectos hover a elementos interactivos
+            const botones = document.querySelectorAll('.interactive-button');
+            botones.forEach(boton => {
+                boton.addEventListener('mouseenter', () => {
+                    boton.style.transform = 'scale(1.05)';
+                });
+                boton.addEventListener('mouseleave', () => {
+                    boton.style.transform = 'scale(1)';
+                });
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'984e081b42c76c18',t:'MTc1ODg0MDExNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
